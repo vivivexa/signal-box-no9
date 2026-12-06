@@ -5,12 +5,12 @@ import { GEO, PAL } from './config.js';
 export const ITEMS = {
   lamp: { name: 'Signal lamp', desc: 'Brass hand lamp, trimmed and ready.' },
   fuse: { name: 'Fuse', desc: 'A bright spare fuse for the signal cabinet.' },
-  tape: { name: 'Telegraph tape', desc: '“DOWN 21:40 · LEVERS 2 AND 4 · THEN GREEN.”' },
+  tape: { name: 'Tape 2·4', desc: 'Telegraph tape: “DOWN 21:40 · LEVERS 2 AND 4 · THEN GREEN.”' },
   stub: { name: 'Ticket stub', desc: 'The 21:40 down, through on time. A keepsake.' },
 };
 
 const STRIP_Y = 664;
-const SLOT_W = 158;
+const SLOT_W = 176;
 const SLOT_X0 = 150;
 
 export function slotBox(i) {
@@ -37,9 +37,9 @@ export function drawInventory(ctx, s) {
     ctx.fillRect(b.x, b.y, b.w, b.h);
     ctx.strokeStyle = sel ? PAL.gold : '#47657d'; ctx.lineWidth = sel ? 3 : 2;
     ctx.strokeRect(b.x, b.y, b.w, b.h);
-    drawItemIcon(ctx, id, b.x + 30, b.y + 27);
-    ctx.font = '700 16px Georgia, serif'; ctx.fillStyle = PAL.white; ctx.textAlign = 'left';
-    ctx.fillText(ITEMS[id].name, b.x + 56, b.y + 33);
+    drawItemIcon(ctx, id, b.x + 28, b.y + 23);
+    ctx.font = '700 17px Georgia, serif'; ctx.fillStyle = PAL.white; ctx.textAlign = 'left';
+    ctx.fillText(ITEMS[id].name, b.x + 54, b.y + 30);
   });
 }
 
